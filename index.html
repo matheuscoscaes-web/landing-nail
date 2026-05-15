@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail Designer RJ | Unhas de Alto Padrão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Variáveis de Cores (Paleta Rosa Claro e Branco) */
+        :root {
+            --branco: #FFFFFF;
+            --rosa-fundo: #FFF5F6;
+            --rosa-claro: #FCD7D9;
+            --rosa-medio: #F8B4B7;
+            --rosa-escuro: #D47A80;
+            --texto-escuro: #4A3E3F;
+            --texto-suave: #7D6E70;
+            --whatsapp: #25D366;
+            --font-titulos: 'Playfair Display', serif;
+            --font-corpo: 'Montserrat', sans-serif;
+        }
+
+        /* Reset e Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-corpo);
+            color: var(--texto-escuro);
+            background-color: var(--branco);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-titulos);
+            font-weight: 600;
+        }
+
+        /* Botões Globais */
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--whatsapp);
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: var(--font-titulos);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--rosa-escuro);
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-family: var(--font-corpo);
+            font-size: 12px;
+            display: block;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--texto-suave);
+            font-weight: 400;
+            margin-top: -4px;
+        }
+
+        .nav-btn {
+            background-color: var(--rosa-claro);
+            color: var(--texto-escuro);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--rosa-medio);
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            padding: 160px 0 100px 0;
+            background: linear-gradient(135deg, var(--branco) 60%, var(--rosa-fundo) 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--texto-escuro);
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: var(--texto-suave);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-img {
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-img::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            background-color: var(--rosa-claro);
+            border-radius: 50%;
+            z-index: 1;
+            top: 10%;
+            left: 10%;
+            filter: blur(20px);
+            opacity: 0.6;
+        }
+
+        .hero-img img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* Seção Serviços (Os 8 tipos de unhas) */
+        .servicos {
+            padding: 100px 0;
+            background-color: var(--branco);
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 36px;
+            color: var(--texto-escuro);
+            margin-bottom: 10px;
+        }
+
+        .titulo-secao p {
+            color: var(--rosa-escuro);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .card-servico {
+            background-color: var(--branco);
+            border: 1px solid var(--rosa-fundo);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-servico:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 122, 128, 0.15);
+            border-color: var(--rosa-claro);
+        }
+
+        .card-img {
+            height: 220px;
+            background-color: var(--rosa-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .card-info {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--texto-escuro);
+        }
+
+        .card-info p {
+            font-size: 13px;
+            color: var(--texto-suave);
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        /* Seção Sobre Mim */
+        .sobre {
+            padding: 100px 0;
+            background-color: var(--rosa-fundo);
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .sobre-img img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            border: 8px solid var(--branco);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .sobre-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .sobre-text p {
+            font-size: 15px;
+            color: var(--texto-suave);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        /* Seção Localização e Contato */
+        .contato {
+            padding: 100px 0;
+            background-color: var(--branco);
+        }
+
+        .contato-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-bloco {
+            margin-bottom: 30px;
+        }
+
+        .info-bloco h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--texto-escuro);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-bloco h3 i {
+            color: var(--rosa-escuro);
+        }
+
+        .info-bloco p {
+            font-size: 15px;
+            color: var(--texto-suave);
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .mapa-container {
+            width: 100%;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid var(--rosa-claro);
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--rosa-fundo);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--rosa-claro);
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--texto-suave);
+            margin-bottom: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: var(--rosa-escuro);
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--texto-escuro);
+        }
+
+        /* Botão Flutuante do WhatsApp permanente */
+        .wpp-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .wpp-floating:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsividade (Telas menores/Celular) */
+        @media (max-width: 1024px) {
+            .grid-servicos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid, .sobre-grid, .contato-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero {
+                padding: 120px 0 60px 0;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .hero-img {
+                order: -1;
+            }
+            .sobre-img {
+                order: -1;
+            }
+            .grid-servicos {
+                grid-template-columns: 1fr;
+            }
+            .info-bloco h3 {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        const linkWhatsApp = "https://api.whatsapp.com/send?phone=5521999999999&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20fazer%20minhas%20unhas.";
+    </script>
+
+    <header>
+        <div class="container">
+            <a href="minha-logo.jpg" class="logo">
+                STUDIO NAILS
+                <span>Nail Design Premium</span>
+            </a>
+            <a href="#contato" class="nav-btn">Onde Estamos</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>Unhas Impecáveis e Alongamentos de Alto Padrão no Rio de Janeiro</h1>
+                    <p>Realce a sua autoestima com um atendimento exclusivo, materiais premium de alta durabilidade e acabamento ultra natural. Você merece esse cuidado.</p>
+                    <a href="#" class="btn-whatsapp cta-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Agende pelo WhatsApp
+                    </a>
+                </div>
+                <div class="hero-img">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=600" alt="Nail Design Premium">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="servicos" id="servicos">
+        <div class="container">
+            <div class="titulo-secao">
+                <p>Nossos Serviços</p>
+                <h2>Escolha o Estilo Ideal para Você</h2>
+            </div>
+
+            <div class="grid-servicos">
+                
+                <div class="card-servico">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=600" alt="Alongamento em Gel">
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Alongamento em Gel</h3>
+                            <p>Naturalidade, brilho prolongado e a resistência ideal para a sua rotina diária.</p>
+                        </div>
+                        <a href="#" class="nav-btn cta-link" target="_blank">Escolher</a>
+                    </div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&q=80&w=400" alt="Fibra de Vidro">
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Fibra de Vidro</h3>
+                            <p>Super resistente e com acabamento ultra fino, perfeitamente idêntica à unha natural.</p>
+                        </div>
+                        <a href="#" class="nav-btn cta-link" target="_blank">Escolher</a>
+                    </div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&q=80&w=400" alt="Banho de Gel">
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Banho de Gel / Blindagem</h3>
+                            <p>Ideal para proteger, blindar e fortalecer suas unhas naturais, evitando quebras.</p>
+                        </div>
+                        <a href="#" class="nav-btn cta-link" target="_blank">Escolher</a>
+                    </div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=400" alt="Esmaltação em Gel">
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Esmaltação em Gel</h3>
+                            <p>Unhas secas imediatamente na cabine e brilho impecável por até 20 dias.</p>
+                        </div>
+                        <a href="#" class="nav-btn cta-link" target="_blank">Escolher</a>
+                    </div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&q=80&w=400" alt="Nail Art Encapsulada">
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Nail Art Encapsulada</h3>
+                            <p>Glitter, decorações artísticas ou flores secas seladas diretamente sob a camada de gel.</p>
+                        </div>
+                        <a href="#" class="nav-btn cta-link" target="_blank">Escolher</a>
+                    </div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=600" alt="Formatos Europeus">
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Formatos Europeus</h3>
+                            <p>Estileto, Almendrada ou Bailarina: esculpimos o formato ideal para as suas mãos.</p>
+                        </div>
+                        <a href="#" class="nav-btn cta-link" target="_blank">Escolher</a>
+                    </div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=600" alt="Manicure Combinada">
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Manicure Russa</h3>
+                            <p>Limpeza profunda e anatômica da cutícula com brocas, garantindo acabamento limpo.</p>
+                        </div>
+                        <a href="#" class="nav-btn cta-link" target="_blank">Escolher</a>
+                    </div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&q=80&w=400" alt="Manutenção">
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Manutenção</h3>
+                            <p>Mantenha a estrutura, a saúde da unha natural e a beleza do seu alongamento sempre em dia.</p>
+                        </div>
+                        <a href="#" class="nav-btn cta-link" target="_blank">Escolher</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="sobre">
+        <div class="container">
+            <div class="sobre-grid">
+                <div class="sobre-img">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=500" alt="Nail Designer Profissional">
+                </div>
+                <div class="sobre-text">
+                    <h2>Profissionalismo & Dedicação</h2>
+                    <p>Olá, eu sou a sua Nail Designer! Especialista em estética e biossegurança de unhas aqui no Rio de Janeiro.</p>
+                    <p>Meu foco vai muito além de apenas alongar. Eu busco entender a identidade de cada cliente, trazendo sofisticação, simetria perfeita e aplicando os melhores produtos do mercado para garantir durabilidade.</p>
+                    <p>Todos os materiais utilizados são rigorosamente esterilizados em autoclave, garantindo sua total segurança e saúde.</p>
+                    <a href="#" class="btn-whatsapp cta-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Conhecer Espaço
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contato" id="contato">
+        <div class="container">
+            <div class="titulo-secao">
+                <p>Onde nos encontrar</p>
+                <h2>Localização & Horários</h2>
+            </div>
+
+            <div class="contato-grid">
+                <div class="contato-info">
+                    <div class="info-bloco">
+                        <h3><i class="fas fa-map-marker-alt"></i> Nosso Endereço</h3>
+                        <p>Avenida Nossa Senhora de Copacabana, nº 500 - Sala 702</p>
+                        <p>Copacabana — Rio de Janeiro - RJ</p>
+                        <p><strong>Ponto de Referência:</strong> A apenas 2 minutos da Estação de Metrô Siqueira Campos.</p>
+                    </div>
+
+                    <div class="info-bloco">
+                        <h3><i class="fas fa-clock"></i> Horários de Atendimento</h3>
+                        <p>Terça a Sábado: 09h às 19h</p>
+                        <p>Atendimento exclusivo com hora marcada.</p>
+                    </div>
+
+                    <div class="info-bloco">
+                        <a href="#" class="btn-whatsapp cta-link" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Chamar no WhatsApp Agora
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contato-mapa">
+                    <div class="mapa-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.6738917342894!2d-43.1895!3d-22.9694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCbDU4JzA5LjgiUyA0M8KwMTEnMjIuMiJX!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <footer>
+        <p>© 2026 Especialista em Sobrancelhas | Rio de Janeiro</p>
+    </footer>
+
+    <a href="#" class="wpp-floating cta-link" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.querySelectorAll('.cta-link').forEach(link => {
+            link.href = linkWhatsApp;
+        });
+    </script>
+</body>
+</html>
